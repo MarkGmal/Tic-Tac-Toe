@@ -20,7 +20,7 @@ class MyApp extends StatelessWidget {
         Screen.routeName: (_) => Screen(),
         PlayerScreen.routeName: (_) => PlayerScreen(),
       },
-      home: PlayerScreen(),
+      home: Screen(),
     );
   }
 }

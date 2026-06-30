@@ -1,11 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:x_o/Commen/app_colors.dart';
 
-import '../Commen/board_tile.dart';
+import '../Commen/game_button.dart';
 
-class PlayerScreen extends StatelessWidget {
-  const PlayerScreen({super.key});
+class PlayerScreen extends StatefulWidget {
+  PlayerScreen({super.key});
   static const String routeName = "playerScreen";
+
+  @override
+  State<PlayerScreen> createState() => _PlayerScreenState();
+}
+
+class _PlayerScreenState extends State<PlayerScreen> {
+  List<String> boardState = List.filled(9, "x");
 
   @override
   Widget build(BuildContext context) {
@@ -52,10 +59,12 @@ class PlayerScreen extends StatelessWidget {
                                 mainAxisSpacing: 2,
                                 crossAxisSpacing: 2,
                               ),
-                          itemBuilder: (context, index) => Container(
-                            color: AppColors.whiteColor,
-                            child: BoardTile(symbol: "x", ),
-                          ),
+                          itemBuilder: (context, index) =>
+                          GameButton(symbol: boardState[index],),
+                          //     Container(
+                          //   color: AppColors.whiteColor,
+                          //   child: BoardTile(symbol: choice[index]),
+                          // ),
                           itemCount: 9,
                         ),
                       ),
