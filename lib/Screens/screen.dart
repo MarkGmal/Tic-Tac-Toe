@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:x_o/Commen/app_colors.dart';
+import 'package:x_o/Screens/player_screen.dart';
 
 class Screen extends StatelessWidget {
   const Screen({super.key});
@@ -44,7 +45,9 @@ class Screen extends StatelessWidget {
                 child: Row(
                   children: [
                     GestureDetector(
-                     //TODO : navigator
+                      onTap: () {
+                        Navigator.pushNamed(context, PlayerScreen.routeName);
+                      },
                       child: Container(
                         margin: EdgeInsets.all(16),
                         padding: EdgeInsets.all(39),
@@ -56,7 +59,9 @@ class Screen extends StatelessWidget {
                       ),
                     ),
                     GestureDetector(
-                      //TODO : navigator
+                      onTap: () {
+                        Navigator.pushNamed(context, PlayerScreen.routeName);
+                      },
                     child: Container(
                       margin: EdgeInsets.all(16),
                         padding: EdgeInsets.all(39),
